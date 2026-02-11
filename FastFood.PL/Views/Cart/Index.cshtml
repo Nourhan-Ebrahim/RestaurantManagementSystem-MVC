@@ -1,0 +1,85 @@
+﻿@model IEnumerable<CartItemDTO>
+
+<div class="layout_padding">
+    <h2 class="text-center mb-4">Your Cart</h2>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped align-middle text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Price.ToString("C")</td>
+                            <td>
+                                <div class="d-flex justify-content-center align-items-center">
+                                    <form asp-controller="Cart" asp-action="DecreaseQuantity" method="post" class="me-1">
+                                        <input type="hidden" name="cartItemId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-secondary">-</button>
+                                    </form>
+
+                                    <span class="mx-2">@item.Quantity</span>
+
+                                    <form asp-controller="Cart" asp-action="IncreaseQuantity" method="post" class="ms-1">
+                                        <input type="hidden" name="cartItemId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-sm btn-secondary">+</button>
+                                    </form>
+                                </div>
+                            </td>
+                            <td>@((item.Price * item.Quantity).ToString("C"))</td>
+                            <td>
+                                <form asp-controller="Cart" asp-action="RemoveItem" method="post">
+                                    <input type="hidden" name="cartItemId" value="@item.Id" />
+                                    <button type="submit" class="btn btn-sm btn-danger">
+                                        <i class="fa fa-trash"></i> Remove
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-3">
+            <h4>Total: @Model.Sum(i => i.Price * i.Quantity).ToString("C")</h4>
+            <form asp-controller="Cart" asp-action="Checkout" method="post" class="text-center mt-2">
+                <button type="submit" class="btn btn-success">Checkout</button>
+            </form>
+
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center" role="alert">
+            Your cart is empty.
+        </div>
+    }
+
+    @if (TempData["CartMessage"] != null)
+    {
+        <div id="toast" style="
+                       position: fixed;
+                       bottom: 20px;
+                       right: 20px;
+                       background-color: #28a745;
+                       color: white;
+                       padding: 10px 20px;
+                       border-radius: 5px;
+                       z-index: 9999;">
+            @TempData["CartMessage"]
+        </div>
+    }
+
+</div>

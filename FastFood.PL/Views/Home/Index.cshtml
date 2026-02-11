@@ -1,0 +1,95 @@
+﻿
+    <div class="hero-area">
+        <div id="mainCarousel" class="carousel slide" data-bs-ride="carousel">
+
+            <div class="carousel-inner">
+
+                <!-- Slide 1 -->
+                <div class="carousel-item active slide1 ">
+                    <div class="overlay"></div>
+                    <div class="carousel-caption d-md-block text-start">
+                        <h1>Fast Food Restaurant</h1>
+                        <p>Delicious burgers, pizzas and more, delivered fast to your door.</p>
+                        <a  asp-controller="MENU" asp-action="Index" class="btn1">Order Now</a>
+                    </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="carousel-item slide2">
+                    <div class="overlay"></div>
+                    <div class="carousel-caption d-md-block text-start">
+                        <h1>Fresh Meals Daily</h1>
+                        <p>Experience tasty meals made fresh every day.</p>
+                    <a asp-controller="MENU" asp-action="Index" class="btn1">Order Now</a>
+                    </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="carousel-item slide3">
+                    <div class="overlay"></div>
+                    <div class="carousel-caption d-md-block text-start">
+                        <h1>Special Offers</h1>
+                        <p>Don't miss our weekly specials on your favorite meals!</p>
+                    <a asp-controller="MENU" asp-action="Index" class="btn1">Order Now</a>
+                    </div>
+                </div>
+            <!-- Indicators -->
+            <div class="carousel-indicators d-flex align-items-center justify-content-center">
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#mainCarousel" data-bs-slide-to="2"></button>
+            </div>
+            </div>
+
+     
+        </div>
+    </div>
+<section class="layout_padding-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="cartoona d-flex align-items-center">
+                    <div class="image-data">
+                        <img src="~/images/o1.jpg" class="img-fluid" />
+                    </div>
+                    <div class="detail">
+                        <h5>
+                            Tasty Thursdays
+                        </h5>
+                        <h6>
+                            <span>20%</span> Off
+                        </h6>
+                        <a asp-controller="MENU" asp-action="Index" class="order_online text-decoration-none text-white">
+                       
+                            Order Online
+                            <i class="fa-solid fa-cart-shopping fa-1x text-white"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="cartoona d-flex align-items-center">
+                    <div class="image-data">
+                        <img src="~/images/o2.jpg" class="img-fluid" />
+                    </div>
+                    <div class="detail">
+                        <h5>
+                            Tasty Thursdays
+                        </h5>
+                        <h6>
+                            <span>20%</span> Off
+                        </h6>
+                        <a asp-controller="MENU" asp-action="Index" class="order_online text-decoration-none text-white">
+
+                            Order Online
+                            <i class="fa-solid fa-cart-shopping fa-1x text-white"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </section>

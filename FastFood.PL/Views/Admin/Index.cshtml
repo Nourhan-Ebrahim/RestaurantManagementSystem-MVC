@@ -1,0 +1,23 @@
+﻿<div class="container mt-5">
+    <h2>Admin Dashboard</h2>
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Products</h5>
+                    <p class="card-text">@ViewBag.ProductsCount</p>
+                    <a asp-controller="Admin" asp-action="ManageProducts" class="btn btn-primary">Manage Products</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h5 class="card-title">Orders</h5>
+                    <p class="card-text">@ViewBag.OrdersCount</p>
+                    <a asp-controller="Admin" asp-action="ManageOrders" class="btn btn-primary">Manage Orders</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
